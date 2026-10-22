@@ -3,96 +3,103 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Endroid — Project Endroid by Mudasir Wazir</title>
-  <meta name="description" content="Project Endroid: FOSS web tools and Android apps by Mudasir Wazir from Rahim Yar Khan, Pakistan. Material 3 inspired, light and dark mode." />
+  <title>Project Endroid — by Mudasir Wazir</title>
+  <meta name="description" content="Project Endroid by Mudasir Wazir — brand hub for Dash tools, Fern, Latch, and FOSS products from Rahim Yar Khan, Pakistan." />
+  <meta name="keywords" content="Project Endroid, Mudasir Wazir, Endroid Dash, Fern, Latch, FOSS Pakistan, Rahim Yar Khan" />
   <meta name="author" content="Mudasir Wazir" />
-  <meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fef7ff" />
   <link rel="canonical" href="https://endroid.zone.id/" />
-  <meta property="og:title" content="Endroid — FOSS tools & apps" />
-  <meta property="og:description" content="Material 3 inspired tools and Android FOSS from Project Endroid." />
+  <meta property="og:title" content="Project Endroid" />
+  <meta property="og:description" content="Brand hub for Endroid Dash tools and Android FOSS." />
   <meta property="og:url" content="https://endroid.zone.id/" />
-  <link rel="icon" href="/icons/icon-192x192.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/icons/icon-32x32.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="/shared/endroid.css" rel="stylesheet" />
   <script src="/shared/endroid.js" defer></script>
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
-  <style>
-    .wrap { max-width: 960px; margin: 0 auto; padding: 1.75rem max(1rem, env(safe-area-inset-left)) 2rem max(1rem, env(safe-area-inset-right)); }
-    .hero-glow {
-      border-radius: 28px; padding: 1.75rem 1.35rem;
-      background:
-        radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent), transparent 55%),
-        var(--md-sys-color-surface-container);
-    }
-    .kicker { display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--md-sys-color-primary); }
-    .kicker svg { width:14px;height:14px; }
-    h1 { font-size: clamp(1.8rem, 6vw, 2.9rem); letter-spacing:-.03em; line-height:1.1; margin:.6rem 0 .75rem; }
-    .lead { color: var(--md-sys-color-on-surface-variant); max-width: 34rem; line-height: 1.55; margin: 0; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.35rem; }
-    .panel {
-      margin-top: 1.5rem; padding: 1.15rem 1.2rem; border-radius: 16px;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface-variant); line-height: 1.55;
-      box-shadow: var(--md-elevation-1);
-    }
-    .panel strong { color: var(--md-sys-color-on-surface); }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Project Endroid",
+    "url": "https://endroid.zone.id/",
+    "founder": { "@type": "Person", "name": "Mudasir Wazir", "url": "https://wized2.github.io/" },
+    "sameAs": ["https://github.com/wized2", "https://endroid.pages.dev/"]
+  }
+  </script>
 </head>
 <body class="e-shell">
   <header class="e-topbar">
-    <a class="e-brand" href="/"><i data-lucide="hexagon"></i> Project <span>Endroid</span></a>
-    <nav class="e-nav">
+    <a class="e-brand" href="/"><i data-lucide="hexagon"></i> Endroid</a>
+    <nav class="e-nav" aria-label="Primary">
       <a href="https://endroid.pages.dev/">Dash</a>
-      <a href="https://endroid.pages.dev/#android">Android</a>
-      <a href="https://github.com/wized2">GitHub</a>
+      <a href="#products">Products</a>
+      <a href="https://wized2.github.io/">Portfolio</a>
     </nav>
     <div class="e-actions">
-      <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()"><i data-lucide="moon" data-theme-icon></i></button>
-      <button type="button" class="e-icon-btn e-menu-btn" aria-label="Menu" onclick="endroidOpenDrawer()"><i data-lucide="menu"></i></button>
+      <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()">
+        <i data-lucide="moon" data-theme-icon></i>
+      </button>
     </div>
   </header>
-  <div id="e-drawer" class="e-drawer" onclick="if(event.target===this)endroidCloseDrawer()">
-    <div class="e-drawer-panel">
-      <button type="button" class="e-icon-btn" style="align-self:flex-end" onclick="endroidCloseDrawer()"><i data-lucide="x"></i></button>
-      <a href="https://endroid.pages.dev/"><i data-lucide="layout-grid"></i> Dash</a>
-      <a href="https://endroid.pages.dev/#android"><i data-lucide="smartphone"></i> Android</a>
-      <a href="https://github.com/wized2"><i data-lucide="github"></i> GitHub</a>
-    </div>
-  </div>
-  <main class="wrap">
+
+  <div class="hero">
     <div class="hero-glow">
-      <div class="kicker"><i data-lucide="sparkles"></i> FOSS · Pakistan</div>
-      <h1>Build useful software. Keep it open.</h1>
-      <p class="lead">Web tools, games, and Android apps with one Material-inspired language — by Mudasir Wazir.</p>
+      <div class="kicker"><i data-lucide="hexagon"></i> Project Endroid</div>
+      <h1>One family of tools and apps.</h1>
+      <p class="lead">
+        Endroid is the brand behind Dash web tools and FOSS Android apps by Mudasir Wazir.
+        Shared design system, privacy-friendly defaults, Material You craft.
+      </p>
       <div class="cta-row">
         <a class="e-btn e-btn-filled" href="https://endroid.pages.dev/"><i data-lucide="layout-grid"></i> Open Dash</a>
         <a class="e-btn e-btn-tonal" href="https://get-fern.vercel.app/"><i data-lucide="leaf"></i> Fern</a>
-        <a class="e-btn e-btn-outline" href="https://wized2.github.io/Ai/"><i data-lucide="bot"></i> AI</a>
+        <a class="e-btn e-btn-outline" href="https://github.com/wized2"><i data-lucide="github"></i> GitHub</a>
       </div>
     </div>
-    <div class="panel">
-      <p><strong>Who</strong> — Mudasir Wazir (wized2), Rahim Yar Khan, Punjab, Pakistan.</p>
-      <p style="margin-top:.6rem"><strong>What</strong> — Dash tools, Endroid AI, Fern, CodeCanvas, Class 8, D-Harness.</p>
-      <p style="margin-top:.6rem"><strong>How</strong> — Lean UI, offline-first when possible, MIT unless a repo says otherwise.</p>
+  </div>
+
+  <section class="e-section" id="products">
+    <h2>Where to go</h2>
+    <p class="sub">Sub-apps live on Dash. Flagship Android apps have their own sites and repos.</p>
+    <div class="e-grid">
+      <a class="e-card" href="https://endroid.pages.dev/">
+        <div class="e-card-icon"><i data-lucide="layout-grid"></i></div>
+        <h3>Dash</h3>
+        <p>Web tools &amp; games — Calculator, Search, Base64, Maze, and more.</p>
+        <span class="go">endroid.pages.dev <i data-lucide="arrow-right"></i></span>
+      </a>
+      <a class="e-card" href="https://get-fern.vercel.app/">
+        <div class="e-card-icon"><i data-lucide="leaf"></i></div>
+        <h3>Fern</h3>
+        <p>Android system monitor — offline Material You metrics.</p>
+        <span class="go">Website <i data-lucide="arrow-right"></i></span>
+      </a>
+      <a class="e-card" href="https://github.com/wized2/Latch">
+        <div class="e-card-icon"><i data-lucide="lock"></i></div>
+        <h3>Latch</h3>
+        <p>Privacy-first automation on device.</p>
+        <span class="go">GitHub <i data-lucide="arrow-right"></i></span>
+      </a>
+      <a class="e-card" href="https://wized2.github.io/">
+        <div class="e-card-icon"><i data-lucide="user"></i></div>
+        <h3>Portfolio</h3>
+        <p>Mudasir Wazir — full-stack &amp; Material You design.</p>
+        <span class="go">wized2.github.io <i data-lucide="arrow-right"></i></span>
+      </a>
     </div>
-    <section class="e-section" style="padding-left:0;padding-right:0;max-width:none">
-      <h2><i data-lucide="link"></i> Start here</h2>
-      <div class="e-grid">
-        <a class="e-card" href="https://endroid.pages.dev/"><div class="e-card-icon"><i data-lucide="layout-grid"></i></div><h3>Dash</h3><p>All web tools and games in one hub.</p><span class="go">Open <i data-lucide="arrow-right"></i></span></a>
-        <a class="e-card" href="https://endroid.pages.dev/Search/"><div class="e-card-icon"><i data-lucide="search"></i></div><h3>Search</h3><p>Minimal private-feeling search shell.</p><span class="go">Open <i data-lucide="arrow-right"></i></span></a>
-        <a class="e-card" href="https://get-fern.vercel.app/"><div class="e-card-icon"><i data-lucide="activity"></i></div><h3>Fern</h3><p>Android system monitor.</p><span class="go">Site <i data-lucide="arrow-right"></i></span></a>
-        <a class="e-card" href="https://wized2.github.io/CodeCanvas/"><div class="e-card-icon"><i data-lucide="file-code-2"></i></div><h3>CodeCanvas</h3><p>Mobile code editor.</p><span class="go">Site <i data-lucide="arrow-right"></i></span></a>
-      </div>
-    </section>
-  </main>
+  </section>
+
   <footer class="e-footer">
-    <p>© 2026 Mudasir Wazir · Project Endroid</p>
-    <p><a href="https://github.com/wized2/Endroid">Source</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p><a href="https://endroid.pages.dev/">Dash</a> · <a href="https://github.com/wized2/Endroid">Source</a></p>
+    <p>© <span id="y"></span> Mudasir Wazir · Rahim Yar Khan, Pakistan</p>
   </footer>
-  <script>document.addEventListener('DOMContentLoaded',()=>{if(window.lucide)lucide.createIcons();});</script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var y = document.getElementById("y");
+      if (y) y.textContent = String(new Date().getFullYear());
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
 </body>
 </html>

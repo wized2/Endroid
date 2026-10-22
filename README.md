@@ -1,11 +1,8 @@
-# Endroid
+# Project Endroid
 
-Brand hub for **Project Endroid** by **Mudasir Wazir** (Rahim Yar Khan, Pakistan).
+Brand hub for **Project Endroid** by **Mudasir Wazir**.
 
-- **Live (custom domain):** https://endroid.zone.id/
-- **GitHub Pages:** https://wized2.github.io/Endroid/
-- **Tools dashboard:** https://endroid.pages.dev/ (repo: [Dash](https://github.com/wized2/Dash))
+- **Live:** https://endroid.zone.id/
+- **Tools (Dash):** https://endroid.pages.dev/ — repo [Dash](https://github.com/wized2/Dash)
 
-## Consistency
-
-Shared tokens live in `shared/endroid.css` (mirrored on Dash). Hubs use the same top bar, surfaces, and Inter typography so every Endroid surface feels like one product family.
+Sub-apps live only in the Dash repo. This site is the brand / navigation layer with the shared Endroid design system (`shared/`).
