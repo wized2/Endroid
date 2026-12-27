@@ -4,19 +4,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Project Endroid — by Mudasir Wazir</title>
-  <meta name="description" content="Project Endroid by Mudasir Wazir — brand hub for Dash tools, Fern, Latch, and FOSS products from Rahim Yar Khan, Pakistan." />
-  <meta name="keywords" content="Project Endroid, Mudasir Wazir, Endroid Dash, Fern, Latch, FOSS Pakistan, Rahim Yar Khan" />
+  <meta name="description" content="Project Endroid by Mudasir Wazir — brand hub for Dash tools, Fern, Latch, Aariz, and FOSS products from Rahim Yar Khan, Pakistan." />
+  <meta name="keywords" content="Project Endroid, Mudasir Wazir, Endroid Dash, Fern, Latch, Aariz, FOSS Pakistan, Rahim Yar Khan" />
   <meta name="author" content="Mudasir Wazir" />
-  <meta name="theme-color" content="#fef7ff" />
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://endroid.zone.id/" />
   <meta property="og:title" content="Project Endroid" />
-  <meta property="og:description" content="Brand hub for Endroid Dash tools and Android FOSS." />
+  <meta property="og:description" content="Brand hub for Endroid Dash tools and open-source Android apps." />
   <meta property="og:url" content="https://endroid.zone.id/" />
-  <link rel="icon" href="/icons/icon-32x32.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta property="og:image" content="https://endroid.zone.id/icons/icon-512x512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/icon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/icons/icon-180x180.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <script>try{var t=localStorage.getItem("endroid-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link href="/shared/endroid.css" rel="stylesheet" />
   <script src="/shared/endroid.js" defer></script>
-  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,79 +33,415 @@
     "sameAs": ["https://github.com/wized2", "https://endroid.pages.dev/"]
   }
   </script>
+  <style>
+    .hero {
+      padding: clamp(2.75rem, 6.5vw, 5.25rem) 0 clamp(2.75rem, 6vw, 4.5rem);
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-accent);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 5.4vw, 4rem);
+      line-height: 1.07;
+      letter-spacing: -0.028em;
+      color: var(--color-ink);
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--color-accent-text);
+    }
+    .hero-lead {
+      margin: 1.15rem 0 0;
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.62;
+      color: var(--color-ink-2);
+      max-width: 34rem;
+    }
+    .pill-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 0.78em;
+      color: var(--color-accent-text);
+      background: var(--color-accent-wash);
+      padding: 0.14em 0.52em;
+      border-radius: var(--radius-pill);
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.65rem;
+      margin-top: 1.75rem;
+    }
+
+    /* Ecosystem aside card */
+    .quick-card {
+      background: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-title {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    .quick-list { list-style: none; margin: 0; padding: 0; }
+    .quick-list li + li { border-top: 1px solid var(--color-rule); }
+    .hc-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
+      padding: 0.82rem 0.25rem;
+      text-decoration: none;
+      color: var(--color-ink);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .hc-link:hover { transform: translateX(3px); }
+    .hc-link:hover .hc-name { color: var(--color-accent-text); }
+    .hc-main { display: flex; flex-direction: column; min-width: 0; }
+    .hc-name {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.02rem; line-height: 1.25;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .hc-sub { font-size: 0.82rem; color: var(--color-muted); line-height: 1.35; }
+    .hc-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-muted);
+      background: var(--color-paper-alt);
+      border: 1px solid var(--color-rule);
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .band {
+      padding: clamp(2.75rem, 6vw, 4.5rem) 0;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .band-alt { background: var(--color-paper-alt); }
+    .band-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1rem 2rem; flex-wrap: wrap;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+    .head-label {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-accent-text);
+    }
+    .band h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.022em;
+    }
+    .head-note { margin: 0; font-size: 0.92rem; color: var(--color-muted); }
+
+    .e-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .e-card {
+      display: flex; flex-direction: column; gap: 0.65rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--color-ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .e-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-rule-2);
+      box-shadow: var(--shadow-md);
+    }
+    .e-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .e-card-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent-wash);
+      color: var(--color-accent-text);
+      display: grid; place-items: center;
+    }
+    .e-card-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-muted);
+      letter-spacing: 0.03em;
+    }
+    .e-card h3 {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.012em;
+    }
+    .e-card p {
+      margin: 0; font-size: 0.9rem; line-height: 1.52;
+      color: var(--color-ink-2); flex: 1;
+    }
+    .e-card .go {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      margin-top: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-accent-text);
+    }
+    .e-card .go .e-icon-svg {
+      width: 14px; height: 14px;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .e-card:hover .go .e-icon-svg { transform: translateX(3px); }
+
+    /* Inverted dark footer */
+    .site-footer {
+      background: var(--band-bg);
+      color: var(--band-ink);
+      padding: clamp(2.5rem, 5vw, 3.75rem) 0 max(2rem, env(safe-area-inset-bottom));
+    }
+    .footer-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1.5rem 2.5rem; flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--band-rule);
+    }
+    .footer-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 24rem;
+    }
+    .footer-headline em { font-style: normal; color: var(--color-accent); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.88rem; }
+    .footer-links a { color: var(--band-ink-2); text-decoration: none; }
+    .footer-links a:hover { color: var(--color-accent); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem;
+      padding-top: 1.35rem;
+      font-size: 0.8rem;
+      color: var(--band-muted);
+    }
+    .footer-bottom a { color: var(--band-ink-2); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--color-accent); }
+
+    @media (max-width: 820px) {
+      .hero-grid, .e-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="e-shell">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="sr-only" href="#main">Skip to content</a>
+
   <header class="e-topbar">
-    <a class="e-brand" href="/"><i data-lucide="hexagon"></i> Endroid</a>
-    <nav class="e-nav" aria-label="Primary">
-      <a href="https://endroid.pages.dev/">Dash</a>
-      <a href="#products">Products</a>
-      <a href="https://wized2.github.io/">Portfolio</a>
-    </nav>
-    <div class="e-actions">
-      <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()">
-        <i data-lucide="moon" data-theme-icon></i>
-      </button>
+    <div class="e-container e-topbar-inner">
+      <a class="e-brand" href="/"><img src="/icon.svg" alt="" width="26" height="26" /> Endroid</a>
+      <nav class="e-nav" aria-label="Primary">
+        <a href="https://endroid.pages.dev/" rel="noopener">Dash</a>
+        <a href="#products">Products</a>
+        <a href="https://wized2.github.io/" rel="noopener">Portfolio</a>
+        <a href="https://github.com/wized2" rel="noopener">GitHub</a>
+      </nav>
+      <div class="e-actions">
+        <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()">
+          <svg class="e-icon-svg" data-icon-moon viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="e-icon-svg" data-icon-sun viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button type="button" class="e-icon-btn e-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="e-drawer" onclick="endroidOpenDrawer()">
+          <svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="hero-glow">
-      <div class="kicker"><i data-lucide="hexagon"></i> Project Endroid</div>
-      <h1>One family of tools and apps.</h1>
-      <p class="lead">
-        Endroid is the brand behind Dash web tools and FOSS Android apps by Mudasir Wazir.
-        Shared design system, privacy-friendly defaults, Material You craft.
-      </p>
-      <div class="cta-row">
-        <a class="e-btn e-btn-filled" href="https://endroid.pages.dev/"><i data-lucide="layout-grid"></i> Open Dash</a>
-        <a class="e-btn e-btn-tonal" href="https://get-fern.vercel.app/"><i data-lucide="leaf"></i> Fern</a>
-        <a class="e-btn e-btn-outline" href="https://github.com/wized2"><i data-lucide="github"></i> GitHub</a>
-      </div>
+  <div id="e-drawer" class="e-drawer" onclick="if(event.target===this)endroidCloseDrawer()">
+    <div class="e-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <button type="button" class="e-icon-btn" style="align-self:flex-end" aria-label="Close" onclick="endroidCloseDrawer()">
+        <svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a href="https://endroid.pages.dev/" rel="noopener" onclick="endroidCloseDrawer()">Dash</a>
+      <a href="#products" onclick="endroidCloseDrawer()">Products</a>
+      <a href="https://wized2.github.io/" rel="noopener" onclick="endroidCloseDrawer()">Portfolio</a>
+      <a href="https://github.com/wized2" rel="noopener">GitHub</a>
     </div>
   </div>
 
-  <section class="e-section" id="products">
-    <h2>Where to go</h2>
-    <p class="sub">Sub-apps live on Dash. Flagship Android apps have their own sites and repos.</p>
-    <div class="e-grid">
-      <a class="e-card" href="https://endroid.pages.dev/">
-        <div class="e-card-icon"><i data-lucide="layout-grid"></i></div>
-        <h3>Dash</h3>
-        <p>Web tools &amp; games — Calculator, Search, Base64, Maze, and more.</p>
-        <span class="go">endroid.pages.dev <i data-lucide="arrow-right"></i></span>
-      </a>
-      <a class="e-card" href="https://get-fern.vercel.app/">
-        <div class="e-card-icon"><i data-lucide="leaf"></i></div>
-        <h3>Fern</h3>
-        <p>Android system monitor — offline Material You metrics.</p>
-        <span class="go">Website <i data-lucide="arrow-right"></i></span>
-      </a>
-      <a class="e-card" href="https://github.com/wized2/Latch">
-        <div class="e-card-icon"><i data-lucide="lock"></i></div>
-        <h3>Latch</h3>
-        <p>Privacy-first automation on device.</p>
-        <span class="go">GitHub <i data-lucide="arrow-right"></i></span>
-      </a>
-      <a class="e-card" href="https://wized2.github.io/">
-        <div class="e-card-icon"><i data-lucide="user"></i></div>
-        <h3>Portfolio</h3>
-        <p>Mudasir Wazir — full-stack &amp; Material You design.</p>
-        <span class="go">wized2.github.io <i data-lucide="arrow-right"></i></span>
-      </a>
-    </div>
-  </section>
+  <main id="main">
+    <section class="hero">
+      <div class="e-container hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Project Endroid · Brand Hub</p>
+          <h1>One family of tools and <em>apps.</em></h1>
+          <p class="hero-lead">
+            Endroid is the home behind Dash web tools and FOSS Android apps by Mudasir Wazir — warm design, privacy-first defaults, <span class="pill-tag">open source</span>.
+          </p>
+          <div class="hero-actions">
+            <a class="e-btn e-btn-filled" href="https://endroid.pages.dev/" rel="noopener"><svg class="e-icon-svg" aria-hidden="true"><use href="#i-grid"/></svg> Open Dash</a>
+            <a class="e-btn e-btn-clay" href="https://wized2.github.io/Ai/" rel="noopener"><svg class="e-icon-svg" aria-hidden="true"><use href="#i-bot"/></svg> Open Aariz</a>
+            <a class="e-btn e-btn-outline" href="https://github.com/wized2" rel="noopener">GitHub</a>
+          </div>
+        </div>
 
-  <footer class="e-footer">
-    <p><a href="https://endroid.pages.dev/">Dash</a> · <a href="https://github.com/wized2/Endroid">Source</a></p>
-    <p>© <span id="y"></span> Mudasir Wazir · Rahim Yar Khan, Pakistan</p>
+        <aside class="quick-card" aria-label="Ecosystem">
+          <p class="quick-title">Ecosystem</p>
+          <ul class="quick-list">
+            <li>
+              <a class="hc-link" href="https://endroid.pages.dev/" rel="noopener">
+                <span class="hc-main">
+                  <span class="hc-name">Dash</span>
+                  <span class="hc-sub">Web tools, games &amp; MCP</span>
+                </span>
+                <span class="hc-tag">Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="hc-link" href="https://get-fern.vercel.app/" rel="noopener">
+                <span class="hc-main">
+                  <span class="hc-name">Fern</span>
+                  <span class="hc-sub">Offline system pulse</span>
+                </span>
+                <span class="hc-tag">Android</span>
+              </a>
+            </li>
+            <li>
+              <a class="hc-link" href="https://github.com/wized2/Latch" rel="noopener">
+                <span class="hc-main">
+                  <span class="hc-name">Latch</span>
+                  <span class="hc-sub">Local if/then automation</span>
+                </span>
+                <span class="hc-tag">Privacy</span>
+              </a>
+            </li>
+            <li>
+              <a class="hc-link" href="https://wized2.github.io/Ai/" rel="noopener">
+                <span class="hc-main">
+                  <span class="hc-name">Aariz</span>
+                  <span class="hc-sub">Mobile-first AI assistant</span>
+                </span>
+                <span class="hc-tag">AI</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="products">
+      <div class="e-container">
+        <div class="band-head">
+          <div>
+            <p class="head-label">Directory</p>
+            <h2>Where to go</h2>
+          </div>
+          <p class="head-note">Sub-apps live on Dash. Flagship Android apps have their own sites and repos.</p>
+        </div>
+
+        <div class="e-grid">
+          <a class="e-card" href="https://endroid.pages.dev/" rel="noopener">
+            <div class="e-card-top">
+              <div class="e-card-icon"><svg class="e-icon-svg" aria-hidden="true"><use href="#i-grid"/></svg></div>
+              <span class="e-card-badge">WEB HUB</span>
+            </div>
+            <h3>Dash</h3>
+            <p>Web tools &amp; games — Search, Calculator, Clock, Base64 (+ MCP), HTML Editor, Maze, and Ludo Royale.</p>
+            <span class="go">endroid.pages.dev <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="e-card" href="https://get-fern.vercel.app/" rel="noopener">
+            <div class="e-card-top">
+              <div class="e-card-icon"><svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+              <span class="e-card-badge">ANDROID</span>
+            </div>
+            <h3>Fern</h3>
+            <p>Offline system monitor — CPU, RAM, thermals, and optional Shizuku metrics in Material You.</p>
+            <span class="go">get-fern.vercel.app <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="e-card" href="https://github.com/wized2/Latch" rel="noopener">
+            <div class="e-card-top">
+              <div class="e-card-icon"><svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <span class="e-card-badge">PRIVACY</span>
+            </div>
+            <h3>Latch</h3>
+            <p>Privacy-first automation on device — local if/then rules, no cloud, optional Shizuku/root.</p>
+            <span class="go">GitHub <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="e-card" href="https://wized2.github.io/" rel="noopener">
+            <div class="e-card-top">
+              <div class="e-card-icon"><svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <span class="e-card-badge">MAKER</span>
+            </div>
+            <h3>Portfolio</h3>
+            <p>Mudasir Wazir — full-stack developer building fast websites and open-source Android apps.</p>
+            <span class="go">wized2.github.io <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="e-container">
+      <div class="footer-top">
+        <p class="footer-headline">One warm system, across <em>web and Android.</em></p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://endroid.pages.dev/" rel="noopener">Dash</a>
+          <a href="https://github.com/wized2/Endroid" rel="noopener">Source</a>
+          <a href="https://wized2.github.io/" rel="noopener">Portfolio</a>
+          <a href="https://github.com/wized2" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mudasir Wazir · Rahim Yar Khan, Pakistan</span>
+        <a href="https://endroid.pages.dev/" rel="noopener">endroid.pages.dev</a>
+      </div>
+    </div>
   </footer>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var y = document.getElementById("y");
-      if (y) y.textContent = String(new Date().getFullYear());
-      if (window.lucide) lucide.createIcons();
-    });
-  </script>
 </body>
 </html>

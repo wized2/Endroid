@@ -1,19 +1,20 @@
-const CACHE_NAME = 'endroid_v3.0.1';
+const CACHE_NAME = 'endroid_v4.0.0';
 const BASE_PATH = '/';
 
 // Files to cache for offline use
 const urlsToCache = [
   BASE_PATH,
   BASE_PATH + 'index.html',
-  BASE_PATH + 'favicon.png',
+  BASE_PATH + 'icon.svg',
   BASE_PATH + 'manifest.json',
-  // Correct font URLs from your HTML
-  'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap',
-  'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap',
-  // Pre-cache font files for better offline support
-  'https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Mu4mxM.woff2',
-  'https://fonts.gstatic.com/s/montserrat/v29/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2',
-  'https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2'
+  BASE_PATH + 'shared/endroid.css',
+  BASE_PATH + 'shared/endroid.js',
+  BASE_PATH + 'icons/icon-192x192.png',
+  BASE_PATH + 'fonts/lora-latin-400-normal.woff2',
+  BASE_PATH + 'fonts/lora-latin-700-normal.woff2',
+  BASE_PATH + 'fonts/poppins-latin-500-normal.woff2',
+  BASE_PATH + 'fonts/poppins-latin-600-normal.woff2',
+  BASE_PATH + 'fonts/martian-mono-latin.woff2'
 ];
 
 // Install event - cache all necessary files

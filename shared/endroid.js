@@ -1,49 +1,42 @@
 (function () {
   var KEY = "endroid-theme";
-
-  function systemTheme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+  function system() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-
-  function applyTheme(theme) {
-    var t = theme === "dark" || theme === "light" ? theme : systemTheme();
+  function apply(t) {
     document.documentElement.setAttribute("data-theme", t);
-    try {
-      localStorage.setItem(KEY, t);
-    } catch (e) {}
-    document.querySelectorAll("[data-theme-icon]").forEach(function (el) {
-      el.setAttribute("data-lucide", t === "dark" ? "sun" : "moon");
-    });
-    if (window.lucide && lucide.createIcons) lucide.createIcons();
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#141218" : "#fef7ff");
+    try { localStorage.setItem(KEY, t); } catch (_) {}
   }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (_) {}
+  apply(saved === "dark" || saved === "light" ? saved : system());
 
   window.endroidToggleTheme = function () {
-    var cur = document.documentElement.getAttribute("data-theme") || systemTheme();
-    applyTheme(cur === "dark" ? "light" : "dark");
+    var cur = document.documentElement.getAttribute("data-theme") || system();
+    apply(cur === "dark" ? "light" : "dark");
   };
 
-  window.endroidOpenDrawer = function () {
+  function setDrawer(open) {
     var d = document.getElementById("e-drawer");
-    if (d) d.classList.add("open");
-  };
-  window.endroidCloseDrawer = function () {
-    var d = document.getElementById("e-drawer");
-    if (d) d.classList.remove("open");
-  };
-
-  function boot() {
-    var saved = null;
-    try {
-      saved = localStorage.getItem(KEY);
-    } catch (e) {}
-    applyTheme(saved || systemTheme());
-    if (window.lucide && lucide.createIcons) lucide.createIcons();
+    var btn = document.querySelector(".e-menu-btn");
+    if (!d) return;
+    d.classList.toggle("open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      var closeBtn = d.querySelector("button");
+      if (closeBtn) closeBtn.focus();
+    } else if (btn) {
+      btn.focus();
+    }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  window.endroidOpenDrawer = function () { setDrawer(true); };
+  window.endroidCloseDrawer = function () { setDrawer(false); };
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var d = document.getElementById("e-drawer");
+      if (d && d.classList.contains("open")) setDrawer(false);
+    }
+  });
 })();
